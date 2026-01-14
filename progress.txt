@@ -1,0 +1,397 @@
+Galaga Clone Game - Progress Report
+
+COMPLETED FEATURES:
+
+1. Project Structure (Feature 1) - DONE
+   - Organized codebase with src/, assets/, plans/, tests/ directories
+   - Modular entity system (player, enemy, boss, bullet, upgrade)
+   - UI components separated (menu, pause_menu, button, upgrade_menu)
+   - Configuration centralized in config.py
+
+2. GUI Layout (Feature 2) - DONE
+   - Main menu with New Game, Load Game, and Quit buttons
+   - Pause menu (ESC key) with Resume, Save Game, and Quit to Menu options
+   - Save message feedback displayed after saving
+   - Upgrade selection menu for choosing permanent upgrades
+
+3. Game Loop Logic (Feature 3) - DONE
+   - Player moves in 4 directions (WASD or arrow keys)
+   - Player shoots with SPACE bar
+   - Waves get progressively harder (enemy speed increases)
+   - Boss spawns after clearing each wave
+   - Gun upgrades (Double Shot, Triple Shot, Rapid Fire) drop from enemies
+   - Persistent gun upgrades earned every 10000 points (cumulative and carry over)
+   - Boss fires projectiles at player with 3 attack patterns:
+     * Aimed shots (track player position)
+     * Spread pattern (fan of projectiles)
+     * Barrage mode (rapid fire burst)
+   - Scrolling background creates illusion of flying through galaxy
+
+4. Player HP System (Feature 4) - DONE
+   - Player has HP bar displayed at bottom of screen
+   - Player loses HP from enemy collisions (20 damage)
+   - Player loses HP from boss collisions (30 damage)
+   - Player loses HP from boss projectiles (10 damage)
+   - Invincibility period after taking damage with visual flashing effect
+   - HP persists through save/load
+
+5. Enemy Types (Feature 5) - DONE
+   - 5 distinct enemy types implemented:
+     * Basic (Red): Standard enemy, 1 HP, 100 points
+     * Zigzag (Orange): Sine-wave movement, 1 HP, 150 points
+     * Tank (Gray): Slow but tough, 3 HP, 300 points
+     * Fast (Cyan): Double speed, 1 HP, 200 points
+     * Diver (Magenta): Dives toward player after reaching depth, 2 HP, 250 points
+   - Each type has unique:
+     * Visual appearance/shape
+     * Movement pattern
+     * Health/damage values
+     * Upgrade drop chance
+     * Score value
+   - Enemy variety increases with wave progression
+
+6. Graphics Assets (Feature 6) - DONE
+   - Background image: EXISTS (assets/background.png)
+   - Player ship image: EXISTS (assets/player.png)
+   - Enemy ship image: EXISTS (assets/enemy.png)
+   - Bullet image: EXISTS (assets/bullet.png)
+   - Boss image: EXISTS (assets/boss.png)
+
+7. Enemy Wraparound Logic (Feature 7) - DONE
+   - Enemies now reappear at the top of the screen when reaching the bottom
+   - Zigzag enemies reset their movement pattern on wraparound
+   - Diver enemies reset their dive state on wraparound
+   - Game no longer ends when enemies reach the bottom
+
+8. Boss Bounded Movement (Feature 8) - DONE
+   - Boss can now move both horizontally and vertically
+   - Boss stays within screen bounds (upper half of screen)
+   - Random vertical direction changes for varied movement patterns
+   - Smooth movement with slower vertical speed
+
+9. Boss-Player Collision (Feature 9) - DONE
+   - Player takes damage when touching the boss (30 HP damage)
+   - Invincibility frames prevent rapid damage stacking
+   - Already implemented in previous updates
+
+10. Expanded Upgrade System (Feature 10) - DONE
+    - 8 upgrade types now available:
+      * Double Shot: +1 bullet per shot
+      * Triple Shot: +2 bullets per shot
+      * Rapid Fire: 30% faster shooting
+      * Piercing: Bullets pass through enemies
+      * Damage Boost: +1 damage per bullet
+      * Shield: 15% damage reduction per level (caps at 75%)
+      * Speed Boost: +1 movement speed per level
+      * HP Regen: Regenerate HP over time
+    - Random selection of 3 upgrades shown each upgrade time
+    - All upgrades stack and are cumulative
+    - Descriptions displayed for each upgrade option
+
+11. Boss Type Selection (Feature 11) - DONE
+    - 5 distinct boss types implemented:
+      * Flame Guardian (Red): Aggressive rapid fire, balanced stats
+      * Frost Queen (Blue): Tankier, slower, prefers spread attacks
+      * Void Empress (Purple): Balanced stats, precise aimed shots
+      * Storm Goddess (Yellow): Fast, less health, rapid attacks
+      * Nature Spirit (Green): Tanky, slower, wide spread attacks
+    - Each boss type has unique:
+      * Visual appearance and color
+      * Health multiplier
+      * Speed multiplier
+      * Attack cooldown multiplier
+      * Projectile colors
+      * Preferred attack pattern
+    - Random boss selection each wave
+    - Boss name displayed above health bar
+
+12. Piercing Bullet Fix (Feature 12) - DONE
+    - Piercing bullets now track which enemies they've already hit
+    - Each enemy can only be damaged once per bullet
+    - Prevents exploits where bullets deal multiple damage to same enemy
+
+13. Cumulative Upgrade Requirements (Feature 13) - DONE
+    - Upgrades require progressively more points:
+      * 1st upgrade: 10,000 points
+      * 2nd upgrade: 30,000 points (10k + 20k)
+      * 3rd upgrade: 60,000 points (10k + 20k + 30k)
+      * 4th upgrade: 100,000 points (10k + 20k + 30k + 40k)
+      * And so on...
+    - Formula: threshold = 10k * n * (n+1) / 2 where n is upgrade number
+    - Upgrade count saved/loaded with game state
+
+14. Enemy Health Scaling (Feature 14) - DONE
+    - Enemies get 10% more health per wave
+    - Health multiplier: 1.0 + (wave - 1) * 0.1
+    - Wave 1: 100% health, Wave 2: 110%, Wave 3: 120%, etc.
+    - Scaled health saved/loaded with enemy data
+
+15. Animated Bosses (Feature 15) - DONE
+    - Boss sprite sheets loaded from boss1.png and boss2.png
+    - Each sprite sheet divided into 9 frames (3 columns x 3 rows)
+    - Frame dimensions: 512x1024 pixels each (total sheet: 1536x3072)
+    - Animation cycles through frames at configurable speed
+    - Different boss types use alternating sprite sheets
+    - Boss type color tinting applied to all animation frames
+    - Fallback to static image if sprite sheets unavailable
+
+16. Redone Boss Animations (Feature 16) - DONE
+    - Updated sprite sheet parsing to use correct format from boss1.txt/boss2.txt
+    - 3x3 grid layout (9 frames) instead of 3x4 (12 frames)
+    - Frame size: 512x1024 pixels per frame
+    - Total sheet size: 1536x3072 pixels
+
+17. White Pixel Transparency (Feature 17) - DONE
+    - Pure white pixels (RGB 255, 255, 255) in boss sprite sheets are now treated as transparent
+    - Using pygame's set_colorkey() for efficient transparency handling
+    - Applied to all animation frames during sprite sheet loading
+
+18. Collision Explosion Effects (Feature 18) - DONE
+    - Explosion particle effect spawns when bullets hit enemies
+    - Explosion particle effect spawns when bullets hit boss
+    - Large explosion effect when boss is defeated
+    - Particle-based animation with:
+      * Multiple colored particles radiating outward
+      * Central flash effect
+      * Fade-out over time
+      * Particle deceleration for natural motion
+    - 15-frame animation duration
+
+19. Testing Framework (Feature 19) - DONE
+    - Pytest-based testing framework
+    - Tests for Player entity (HP, movement, upgrades, save/load)
+    - Tests for Enemy entity (types, health, movement, save/load)
+    - Tests for Boss entity (health scaling, attacks, save/load)
+    - Tests for Bullet entities (player bullets, boss projectiles)
+    - Tests for Game class (states, save/load, upgrades)
+    - Run tests with: pytest tests/
+
+20. Player Ship Upgrade Appearance (Feature 20) - DONE
+    - Ship appearance updates dynamically based on permanent upgrades
+    - Double Shot: Cyan side cannons added to ship
+    - Triple Shot: Orange angled wing cannons
+    - Rapid Fire: Magenta engine glow effect
+    - Piercing: Yellow bullet indicator on ship nose
+    - Damage Boost: Red power indicator marks
+    - Shield: Blue shield arc effect
+    - Speed Boost: White trailing speed lines
+    - HP Regen: Green healing cross indicators
+    - Upgrades stack visually as levels increase
+    - Appearance persists through save/load
+
+21. Enemy Movement Bug Fix (Feature 21) - DONE
+    - Fixed zigzag enemy movement calculation
+    - Enemies now oscillate vertically while moving horizontally
+    - Removed erratic horizontal drift from zigzag timer
+    - Movement patterns are now consistent and predictable
+    - Proper reset of movement state on wraparound and direction change
+
+22. Wave Entry Animation (Feature 22) - DONE
+    - New waves spawn above the visible screen
+    - Enemies descend into view with entry animation
+    - Entry speed of 3 pixels per frame
+    - Enemies transition to normal movement after reaching target position
+    - Zigzag enemies properly initialize start_y after entry
+    - Creates dramatic wave introduction effect
+
+23. Boss Death Explosion Animation (Feature 23) - DONE
+    - Dramatic multi-stage explosion effect for boss defeat
+    - Features include:
+      * Expanding shockwave ring in boss color
+      * Bright central white flash
+      * 16 ring particles expanding outward
+      * 30+ scattered debris particles
+      * 4 delayed secondary explosions
+      * Random sparks and debris effects
+    - 60-frame animation duration (1 second at 60 FPS)
+    - Uses boss-specific color palette
+    - Much more dramatic than regular explosions
+
+24. Player Ship Visual Effects (Feature 24) - DONE
+    - Added animated engine glow effect (pulsating)
+    - Added animated shield bubble effect with rotating highlight
+    - Added exhaust particle system for engine and speed upgrades
+    - Added HP regeneration aura when regenerating
+    - Added damage boost power indicators with glow
+    - All effects are cumulative based on upgrade levels
+    - Effects integrate with existing ship appearance system
+
+25. Enhanced Boss Attack System (Feature 25) - DONE
+    - Added 2 new attack patterns:
+      * PATTERN_SPIRAL: Rotating multi-arm spiral pattern
+      * PATTERN_CIRCLE: 360-degree circle burst
+    - Added signature attacks unique to each boss type:
+      * Flame Guardian - Inferno Burst: Multiple rings of fire expanding outward
+      * Frost Queen - Blizzard Storm: Dense wave of ice shards
+      * Void Empress - Void Rift: Homing projectiles that track the player
+      * Storm Goddess - Lightning Strike: Fast vertical bolts across screen
+      * Nature Spirit - Thorn Spiral: Dense spiraling thorns
+    - Implemented improved randomization system:
+      * Pattern history tracking to prevent repetition
+      * Weighted random selection favoring boss's preferred pattern
+      * Signature attacks trigger after 3+ patterns with increasing probability
+    - Added HomingProjectile class for Void Empress signature attack
+
+26. Boss Laser and Charge Attacks (Feature 26) - DONE
+    - Wide laser beam attack:
+      * Warning phase with pulsing line indicator
+      * Active phase with damaging beam covering the screen vertically
+      * Fade out phase
+      * Number of lasers scales with wave (1-3 lasers)
+      * Laser width increases with wave number
+    - Charge attack:
+      * Wind-up phase with shake effect
+      * Boss charges directly at player position
+      * Returns to original position after charge
+      * Charge speed increases with wave number
+      * Fires spread projectiles during wind-up
+    - Both attacks unlock at higher waves (laser at wave 2+, charge at wave 3+)
+    - Boss HP confirmed to scale with wave number (base + 5 per wave)
+
+27. Enhanced Enemy System (Feature 27) - DONE
+    - Enemy health scaling with waves already implemented (10% per wave)
+    - Tank enemy improvements:
+      * Increased base health from 3 to 5
+      * Increased score value from 300 to 400
+      * Large "tank" explosion effect on death
+      * Longer explosion duration (25 frames vs 15)
+      * More particles (20 vs 12)
+
+28. Enemy Fast Movement Bug Fix (Feature 28) - DONE
+    - Investigated and fixed potential speed issues with diver enemies
+    - Diver enemy dive speed now uses fixed dive_speed, not affected by speed_mult
+    - Added attack timer update only for enemies that can attack
+    - Prevents erratic speed increases from compounding multipliers
+
+29. Improved Enemy Logic (Feature 29) - DONE
+    - Tank enemies now spawn in the FRONT row (row 0) instead of back rows
+    - Tank enemies provide a defensive shield for other enemy types
+    - Triangle (zigzag) enemies now have projectile attacks:
+      * Fire aimed shots at player position
+      * 2-3 second cooldown between attacks (randomized)
+      * Orange colored projectiles matching enemy color
+    - Added enemy_projectiles sprite group for enemy-fired projectiles
+    - Enemy projectiles deal ENEMY_PROJECTILE_DAMAGE (15 HP)
+
+30. Boss Laser Attack Improvement (Feature 30) - DONE
+    - Increased laser damage from 10 (BOSS_PROJECTILE_DAMAGE) to 25 (BOSS_LASER_DAMAGE)
+    - Added damage cooldown system to prevent frame-by-frame damage stacking
+    - Laser now deals ~2-3 hits per beam duration instead of continuous damage
+    - Cooldown of 20 frames between damage ticks
+
+31. Upgrades Logic Improvements (Feature 31) - DONE
+    - Reduced upgrade drop rates significantly:
+      * Basic: 10% -> 3%
+      * Zigzag: 15% -> 5%
+      * Tank: 25% -> 10%
+      * Fast: 20% -> 6%
+      * Diver: 30% -> 8%
+    - Temporary upgrades now use duration-based system instead of ammo count:
+      * Duration: 10 seconds (600 frames at 60 FPS)
+      * Display shows remaining time in seconds
+    - Piercing upgrade now limits enemies pierced based on level:
+      * Level 1 = pierce through 1 additional enemy
+      * Level 2 = pierce through 2 additional enemies
+      * And so on...
+      * Bullets track number of enemies pierced vs. piercing level
+
+32. Sound Effects System (Feature 32) - DONE
+    - Created SoundManager class with programmatically generated sounds
+    - All sounds synthesized using numpy and pygame.sndarray
+    - Sound effects implemented:
+      * player_shoot: High-pitched descending laser sound
+      * player_hit: Low thump with modulation
+      * enemy_hit: Quick pop sound
+      * enemy_killed: Explosion pop
+      * boss_hit: Deeper impact sound
+      * boss_killed: Big explosion sound
+      * upgrade_pickup: Rising chime
+      * game_over: Descending tone
+
+33. Laser Port Hazard System (Feature 33) - DONE
+    - Laser ports spawn on top of screen as wave hazards
+    - Ports slide left/right and stop to charge before firing
+    - Laser beams have warning, active, and fade phases
+    - Number of laser ports increases with wave progression (1 per 10 waves)
+    - Roving lasers introduced at wave 101+, sweep while firing
+    - Maximum 10 static lasers and 10 roving lasers
+
+34. Player Ship Weapon System (Feature 34) - DONE
+    - Auto-fire: Player automatically fires basic turret
+    - Boosters (Left Shift): 50% speed increase, 3-second fuel, 5-second regen
+    - Seeker Missiles (Spacebar): Homing missiles with 5 damage + 2 splash, 3 ammo
+    - Plasma Laser (Left Click): Continuous beam, 3 seconds duration, 1 damage per tick
+    - Refractor Wave (Right Click): Reflects enemy projectiles, 1.5s duration, 2 charges
+    - All weapons have UI indicators showing current ammo/fuel
+
+35. Ammo Drop System (Feature 35) - DONE
+    - Three ammo types: Seeker Missile, Plasma Fuel, Refractor Charge
+    - Drops spawn in player area, last 4 seconds with flicker warning
+    - 2% drop chance from enemy kills
+    - 100% drop from boss kills
+    - Each ammo restores associated weapon to max
+
+36. Weapon-Specific Upgrades (Feature 36) - DONE
+    - 20+ total upgrade types organized by weapon:
+      * Basic Turret: Double Shot, Triple Shot, Rapid Fire, Piercing, Damage Boost
+      * Defensive: Shield, Speed Boost, HP Regen
+      * Seeker Missiles: Capacity, Damage, Splash Radius
+      * Plasma Laser: Duration, Damage, Width
+      * Refractor Wave: Charges, Duration, Radius
+      * Booster: Capacity, Regen Rate, Power
+    - Upgrade menu displays all available upgrades with descriptions
+
+37. Enemy Behavior Improvements (Feature 37) - DONE
+    - Tanks placed at front of wave formations (row 0)
+    - Tank count scales with wave: 2 at wave 3, +1 every 5 waves, max 5
+    - Tank size scales with wave: 1.3x to 2.5x base size
+    - Fixed diver infinite diving bug with dive_count tracking
+    - Divers limited to 1 dive per screen pass
+
+38. Ship Selection System (Feature 38) - DONE
+    - Ship selection menu appears before new game
+    - Standard ship + 3 random variant ships offered each time
+    - 11 ship types total (Standard + 10 variants):
+      * Standard: Balanced, no specialization
+      * Speeder: Faster movement, spinner turret, +2 speed
+      * Tank: Slow but durable, +50 HP, 2x turret damage
+      * Gunner: Rapid fire specialist, 1.5x fire rate
+      * Missile Cruiser: Extra missiles, +2 starting missiles
+      * Plasma Cutter: Extended plasma, +1 second plasma fuel
+      * Reflector: Enhanced deflection, +1 refractor charge
+      * Piercer: Bullets pierce +1 enemy by default
+      * Regenerator: Enhanced HP recovery, starts with HP regen
+      * Afterburner: Extended boost, +1 second booster fuel
+      * Hunter: Spread shot with 3 base bullets
+    - Each ship has unique color, turret stats, and preferred upgrades
+    - Ship type saved/loaded with game state
+
+TECHNICAL IMPLEMENTATION:
+- Python with Pygame framework
+- Save/Load system using JSON
+- Sprite-based collision detection
+- Modular, extensible architecture
+- Animated sprites with sprite sheet support
+- Particle-based visual effects
+- White pixel transparency for boss sprites
+- Automated test suite with pytest
+- Dynamic player ship appearance system
+- Wave entry animation system
+- Multi-stage boss death explosion effects
+- Advanced boss attack pattern system with 8 patterns (added laser and charge)
+- Homing projectile support
+- Animated player ship visual effects
+- LaserBeam class for wide laser attacks
+- Boss charge attack with wind-up and return phases
+- Sound system with programmatically generated audio
+- Enemy projectile system for zigzag enemy attacks
+- Duration-based temporary upgrade system
+- Level-based piercing limit system
+- Laser port hazard system with roving lasers
+- Player weapon system (booster, missiles, plasma, refractor)
+- Ammo drop and refill system
+- 20+ weapon-specific upgrade types
+- Ship selection system with 11 unique ship types
+- Ship stat modifiers (speed, HP, turret damage, etc.)
+
+PRD COMPLETION: 38 of 38 features marked as DONE

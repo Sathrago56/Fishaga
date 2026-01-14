@@ -1,0 +1,342 @@
+{
+    "features": [
+        {
+            "description": "Research and implement the best project structure for this game.",
+            "done": true
+        },
+        {
+            "description": "Design the ideal layout for the game's GUI.",
+            "requirements": [
+                "A main menu with a button to start a new game and a button to load a saved game",
+                "The pause screen should have options to save the game and to quit to the main menu"
+            ],
+            "done": true
+        },
+        {
+            "description": "Implement the logic for the game loop.",
+            "requirements": [
+                "We want the game to be a basic version of Galaga",
+                "The player should be able to move left and right and up and down",
+                "The player should be able to shoot bullets",
+                "The waves should get progressively harder",
+                "The game should have a boss after each wave, selecting a random boss type from the list of boss types",
+                "There should be gun upgrades which the player can choose after each 10000 points scored. These upgrades will be persistent and cumulative and carry over between waves",
+                "The boss should fire projectiles at the player",
+                "The boss should have multiple attack patterns",
+                "The background should be on a loop so it appears to be moving as you fly forward through the galaxy"
+            ],
+            "done": true
+        },
+        {
+            "description": "Implement the logic for player HP system.",
+            "requirements": [
+                "The player should have a HP bar",
+                "The player should lose HP when they are hit by an enemy projectile",
+                "The player should lose HP when they are hit by a boss projectile",
+                "The player should lose HP when they are hit by a boss",
+                "The player should lose HP when they are hit by an enemy"
+            ],
+            "done": true
+        },
+        {
+            "description": "Implement new types of enemies which spawn intermittently throughout the waves.",
+            "requirements": [
+                "The enemies should have different behaviors and appearances",
+                "The enemies should drop different types of upgrades",
+                "The enemies should have different health and damage values",
+                "The enemies should have different movement patterns",
+                "The enemies should have different attack patterns",
+                "The enemies should have different drop patterns",
+                "The enemies should have different spawn patterns",
+                "The enemies should have different death patterns",
+                "The enemies should have different death effects",
+                "The enemies should have different death sounds",
+                "The enemies should have different death animations",
+                "The enemies should have different death particles",
+                "These enemies should not overlap the standard waves, but instead be included inside the standard waves"
+            ],
+            "done": true
+        },
+        {
+            "description": "Create basic graphical assets for the game.",
+            "requirements": [
+                "A background image",
+                "A player ship image",
+                "A enemy ship image",
+                "A bullet image",
+                "An anime girl boss image which should be a very attractive high quality image of an anime girl. You can source this from the internet if needed.",
+                "Source new high quality attractive anime girl images for 5 additional boss types"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the game logic for enemies.",
+            "requirements": [
+                "When an enemy reaches the bottom of the screen, they should reappear at the top of the screen"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the game logic for the boss.",
+            "requirements": [
+                "The boss can move around the screen at will, but should not be able to move outside the bounds of the screen"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the game logic for the player.",
+            "requirements": [
+                "If the boss touches the player, the player should lose HP"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the game logic for the upgrades.",
+            "requirements": [
+                "Add more types of upgrades which the player can choose from, giving the player a random selection of three each upgrade time instead of the current static three."
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve selection of bosses.",
+            "requirements": [
+                "Make sure there at least 5 boss types",
+                "The boss should be selected from a list of boss types, and should be a random selection of one each wave"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the game logic for the bullets.",
+            "requirements": [
+                "Piercing bullets should only damage each enemy once"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the game logic for the upgrades.",
+            "requirements": [
+                "Upgrades should require cumulatively more points each time they're chosen. 10k -> 20k -> 30k -> 40k -> 50k -> 60k -> 70k -> 80k -> 90k -> 100k etc."
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the game logic for the enemies.",
+            "requirements": [
+                "Enemies should have more health as waves progress"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the art for the bosses.",
+            "requirements": [
+                "Use assets/boss1.png and assets/boss2.png to create animated bosses. Use the assets/boss1.png and assets/boss2.png as the base images and animate them to create the animated bosses."
+            ],
+            "done": true
+        },
+        {
+            "description": "Redo the boss animations..",
+            "requirements": [
+                "Use assets/boss1.png and assets/boss2.png to create animated bosses. Use the instructions located in assets/boss1.txt and assets/boss2.txt to create the animated bosses."
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the boss animations..",
+            "requirements": [
+                "Treat pure white pixels in the sprite sheets as transparent."
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the art for the collision detection.",
+            "requirements": [
+                "Create a simple little explosion animation for whenever a bullet hits an enemy or the boss"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the art for the player.",
+            "requirements": [
+                "The upgrades should change the player's ship's appearance to reflect the upgrade type. For example, if the player has the double shot upgrade, the player's ship should have two guns."
+            ],
+            "done": true
+        },
+        {
+            "description": "Check for an enemy movement bug.",
+            "requirements": [
+                "There appears to be something causing the enemy movement to sometimes change where they start moving forward too often shortcutting their normal movement pattern"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the game logic for enemies.",
+            "requirements": [
+                "New waves should come in from the top of the screen and move down towards the player, rather than appearing already well within the screen area."
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve art for the bosses.",
+            "requirements": [
+                "Create a boss death explosion animation that will play when the boss is defeated"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve art for the player.",
+            "requirements": [
+                "Add more art variations for the player's ship. Such as an engine glow effect or a shield effect. All the upgrade art effects should be cumulative."
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the boss logic.",
+            "requirements": [
+                "Add more boss attacks",
+                "Add a signature boss attack for each boss type",
+                "Make sure the boss attack patterns are randomized and not always the same"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the boss logic.",
+            "requirements": [
+                "Give the boss a wide laser attack that it will fire at the player",
+                "Give the boss the ability to charge at the player to collide with them and do damage",
+                "Make sure the boss HP is scaling with the wave number"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the enemies logic.",
+            "requirements": [
+                "Enemies should have more health as waves progress",
+                "Tanks specifically should have more health and a larger explosion animation when they die"
+            ],
+            "done": true
+        },
+        {
+            "description": "There is a bug that sometimes causes enemies to start moving much faster, or even rapidly shooting straight down the screen in a straight line.",
+            "requirements": [
+                "Investigate the bug and fix it"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the enemy logic.",
+            "requirements": [
+                "Tank enemies should be placed in the front of the wave when tanks spawn.",
+                "The triangle enemies should have projectile attacks."
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the boss laser attack.",
+            "requirements": [
+                "Make the laser attack do more damage."
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve the upgrades logic.",
+            "requirements": [
+                "Upgrades should drop from enemy kills less often.",
+                "Enemy dropped upgrades should last longer when acquired.",
+                "Enemy dropped upgrades should have a duration rather than an ammo count.",
+                "Piercing upgrade should pierce one additional enemy per level of the upgrade selected, rather than piercing all enemies."
+            ],
+            "done": true
+        },
+        {
+            "description": "Add sound effects to the game.",
+            "requirements": [
+                "Add sound effects for the player's ship firing",
+                "Add sound effects for the player's ship being hit",
+                "Add sound effects for the enemy being hit",
+                "Add sound effects for the boss being hit",
+                "Add sound effects for the upgrade being picked up",
+                "Add sound effects for the enemy being killed",
+                "Add sound effects for the boss being killed",
+                "Add sound effects for the game over sound"
+            ],
+            "done": true
+        },
+        {
+            "description": "Create a testing framework that will allow you to test the game and ensure it is working correctly without human intervention.",
+            "requirements": [
+                "The testing framework should be able to test the game and ensure it is working correctly without human intervention"
+            ],
+            "done": true
+        },
+        {
+            "description": "Improve laser attacks.",
+            "requirements": [
+            "Lasers are no longer boss attacks and now are actively used throughout the waves.",
+            "Lasers now have a laser gun port on the top of the screen that slowly slides from left to right.",
+            "Laser ports can slide past each other.",
+            "Before the laser port fires it will stop and perform a small one second charge up animation then fire across the screen in a full line.",
+            "The lasers effect should be the same width of the players bullet but its length is the screen.",
+            "lasers have their own separate timers set at random intervals within 3-6 seconds.",
+            "Progressing in difficulty should increase the amount of lasers that are active. 0-10 waves: 1 11-20 waves: 2 continuing in this pattern up to a maximum of 10 lasers.",
+            "from waves 101 to 110 one laser will be upgraded to a Roving Laser.",
+            "The Roving Laser will fire and persist for 2 seconds while sweeping slowly in a random left or right direction.",
+            "This augments the existing lasers in the same 1-10 pattern as they were added going up to wave 200 and a maximum of 10 roving lasers."
+            ],
+            "done": true
+            },
+            {
+            "description": "Improve player ship.",
+            "requirements": [
+            "Basic firing is no longer activated via spacebar and instead automatically fires by itself.",
+            "Boosters are now added to the players base weapons via the left shift key. when held down the players speed increases by 50% of its current value.",
+            "This is has a recharging fuel system that regenerates over time. it needs a ui display to show its current fuel value. this should give up to 3 seconds of speed boost when held down for the full bar. it should take around 5 seconds to regenerate to full.",
+            "Seeker Missiles are now added to the players base weapons via the spacebar. This weapon fires off a seeker missile that homes in on the nearest enemy, exploding when it gets within 5 pixels of an enemy attackable dealing a base 5 damage to the closest target and 2 damage to all other enemies within a small radius. This weapon has a base amount of 3 ammo.",
+            "Plasma Laser is now added to the players base weapons via the left click. The Plasma Laser has a width equal to the players basic bullet and a length that can always reach the top of the screen. This has 3 seconds of use dealing 1 damage per .1 seconds to all enemies in its effect.",
+            "Refractor Wave is now added to the players base weapons via the right click. The Refractor Wave is a short range half circle area of effect that reflects enemy projectiles away from the player causing them to do their damage to enemies on hit instead of the player. It lasts 1.5 seconds and has two charges."
+            ],
+            "done": true
+            },
+            {
+            "description": "Improve enemy drops.",
+            "requirements": [
+            "New drop type: Ammo. Current ammo types- Seeker Missile Bundle Plasma Laser Fuel Refractor Charge",
+            "When Ammo drops it will randomly spawn within the players movable area lasting for 4 seconds before flickering out and disappearing.",
+            "Ammo restores the weapon associated to it to their full amount of uses. make assets that visually represent each.",
+            "Ammo has its own chance to drop from killing enemies not tied to temporary power-ups.",
+            "A random type of ammo is guaranteed to drop when killing a boss.",
+            "Seeker Missile ammo now drops occasionally when killing enemies.",
+            "Plasma Laser Fuel now drops occasionally when killing enemies.",
+            "Refractor Charge now drops occasionally when killing enemies."
+            ],
+            "done": true
+            },
+            {
+            "description": "Improve upgrades.",
+            "requirements": [
+            "New upgrade type Weapon upgrades.",
+            "Add upgrades that are specific to each type of weapon.",
+            "Classify current upgrades that affect the basic auto firing weapon as Basic Turret weapon upgrades."
+            ],
+            "done": true
+            },
+            {
+            "description": "Improve enemy behavior.",
+            "requirements": [
+            "Tanks should be placed at the front of each wave, the front being the closest to the player.",
+            "Their width and number should increase gradually as the wave number increases.",
+            "Their maximum size and number would be where 5 of them could make a line across the screen and only have tiny gaps between them.",
+            "When divers dive for the second time the rest of the enemies start infinitely diving. fix this issue."
+            ],
+            "done": true
+            },
+            {
+            "description": "Implement starting ship choice.",
+            "requirements": [
+            "When you start a game 3 random ship types and a the standard ship will be shown as choices you can make.",
+            "Create up to 10 variant ships that have their own unique basic turret and increased likelihood of getting certain types of upgrades.",
+            "For example: A Speeder ship that shoots out spinning line effects that deal one damage to up to two enemies before being used up. The attack speed and bullet speed is slower overall than the basic turret. The augments this ship has a higher chance of finding are movement speed increase and Booster recharge rate."
+            ],
+            "done": true
+            }
+    ]
+}
